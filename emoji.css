@@ -1,0 +1,237 @@
+body{
+    background-color: aqua;
+}
+.stage{
+  position:relative;
+  width:880px;
+  height:1020px;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(250, 245, 245, 0.6), inset 0 2px 10px rgba(255,255,255,.02);
+  background:transparent; /* Removed the gradient background */
+}
+
+
+  /* disco lights — many moving spots using pseudo-elements */
+  .stage::before,
+  .stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    opacity:.9;
+    background:
+      radial-gradient(10vmax 10vmax at 10% 10%, rgba(255,120,120,.18) 0%, transparent 20%),
+      radial-gradient(9vmax 9vmax at 70% 20%, rgba(120,255,220,.12) 0%, transparent 18%),
+      radial-gradient(8vmax 8vmax at 40% 60%, rgba(200,160,255,.14) 0%, transparent 18%),
+      radial-gradient(6vmax 6vmax at 85% 70%, rgba(255,230,120,.12) 0%, transparent 18%);
+    animation: lightsMove 6s linear infinite alternate;
+    filter:blur(14px);
+  }
+
+  .stage::after{
+    mix-blend-mode:overlay;
+    transform:rotate(10deg);
+    opacity:.6;
+    animation-duration:8s;
+    filter:blur(22px) hue-rotate(20deg);
+  }
+
+  @keyframes lightsMove{
+    0%{background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%;}
+    25%{background-position: 10% 40%, 80% 10%, 30% 90%, 70% 50%;}
+    50%{background-position: 20% 70%, 40% 20%, 80% 40%, 30% 80%;}
+    75%{background-position: 60% 20%, 50% 80%, 20% 40%, 90% 30%;}
+    100%{background-position: 0% 60%, 100% 40%, 10% 10%, 40% 90%;}
+  }
+
+  /* floor glow */
+  .floor{
+    position:absolute;
+    left:0;right:0;bottom:0;height:140px;
+    background: radial-gradient(50% 40% at 50% 10%, rgba(255,255,255,.06), transparent 40%), linear-gradient(180deg, transparent, rgba(0,0,0,.6));
+    pointer-events:none;
+  }
+
+  /* Robot wrapper + centering */
+  .robot-wrap{
+    position: absolute;
+    left:50%;
+    top:48%;
+    transform:translate(-50%,-10%);
+    width:240px;
+    height:360px;
+    display:flex;
+    align-items:end;
+    justify-content:center;
+    z-index:3;
+    animation: bodyBounce 1.2s ease-in-out infinite;
+    transform-origin:50% 60%;
+  }
+
+  @keyframes bodyBounce{
+    0%{transform:translate(-50%,-10%) rotate(0deg) translateY(0);}
+    25%{transform:translate(-50%,-10%) rotate(-3deg) translateY(-8px);}
+    50%{transform:translate(-50%,-10%) rotate(4deg) translateY(0);}
+    75%{transform:translate(-50%,-10%) rotate(-2deg) translateY(-6px);}
+    100%{transform:translate(-50%,-10%) rotate(0deg) translateY(0);}
+  }
+
+  /* Robot parts */
+  .robot{
+    position:relative;
+    width:160px;
+    height:300px;
+    display:block;
+  }
+
+  .head{
+    width:120px;height:80px;background:linear-gradient(180deg,var(--robot),var(--metal));
+    border-radius:12px;
+    margin:0 auto;
+    box-shadow:inset 0 -6px 8px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.45);
+    position:relative;
+    transform-origin:50% 100%;
+    animation: headNod 1.2s ease-in-out infinite;
+  }
+
+  @keyframes headNod{
+    0%{transform:translateY(0) rotate(0deg);}
+    25%{transform:translateY(-4px) rotate(-4deg);}
+    50%{transform:translateY(0) rotate(3deg);}
+    75%{transform:translateY(-3px) rotate(-2deg);}
+    100%{transform:translateY(0) rotate(0deg);}
+  }
+
+  .eye{
+    position:absolute;left:50%;top:30%;transform:translateX(-50%);display:flex;gap:18px;
+  }
+  .eye .dot{
+    width:18px;height:18px;border-radius:50%;
+    background:linear-gradient(180deg,#1d1a1a,#cfe9ff);
+    box-shadow:0 4px 12px rgba(247, 245, 245, 0.35), 0 0 18px rgba(123,97,255,.25);
+    animation: eyePulse 1s ease-in-out infinite;
+  }
+  .eye .dot.right{animation-delay:.2s}
+
+  @keyframes eyePulse{
+    0%{transform:scale(1);filter:brightness(1)}
+    50%{transform:scale(.86);filter:brightness(1.25)}
+    100%{transform:scale(1)}
+  }
+
+  
+
+  .antenna::after{
+    content:"";position:absolute;right:-6px;top:-10px;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f10707, var(--accent));
+    box-shadow:0 0 14px var(--accent);
+    animation: antennaBlink 1.8s infinite;
+  }
+  @keyframes antennaBlink{
+    0%,60%{opacity:1;transform:scale(1)}
+    61%,100%{opacity:.35;transform:scale(.8)}
+  }
+
+  .body{
+    width:140px;height:140px;background:linear-gradient(180deg,var(--metal),#7ea0c0);
+    border-radius:12px;margin:12px auto 0;position:relative;
+    box-shadow:inset 0 -8px 16px rgba(7, 244, 50, 0.12);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    transform-origin:50% 0%;
+  }
+
+  .panel{
+    width:84px;height:48px;border-radius:8px;background:linear-gradient(180deg,#101827,#15304a);
+    box-shadow:inset 0 -6px 10px rgba(0,0,0,.6);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+
+  .light{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 12px var(--accent);
+    animation: discoBlink 1s infinite steps(1);
+  }
+  .light:nth-child(2){animation-delay:.15s}
+  .light:nth-child(3){animation-delay:.28s}
+  .light:nth-child(4){animation-delay:.42s}
+  @keyframes discoBlink{
+    0%{opacity:0;transform:scale(.6)}
+    50%{opacity:1;transform:scale(1.25)}
+    100%{opacity:0;transform:scale(.8)}
+  }
+
+  /* arms */
+  .arm{
+    position:absolute;top:120px;width:32px;height:120px;background:linear-gradient(180deg,#9fb0c8,#6f889c);
+    left:-20px;border-radius:14px;transform-origin:top center;
+    box-shadow:0 6px 16px rgba(0,0,0,.35);
+  }
+  .arm.right{left:auto;right:-20px}
+  .arm::after{
+    content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:34px;height:22px;border-radius:6px;background:linear-gradient(180deg,#b6d0ff,#9fb0c8);
+  }
+
+  /* arm swing animation (dancing) */
+  .arm.left{animation: leftSwing 1.2s ease-in-out infinite}
+  .arm.right{animation: rightSwing 1.2s ease-in-out infinite}
+
+  @keyframes leftSwing{
+    0%{transform:rotate(-8deg) translateY(0)}
+    25%{transform:rotate(-34deg) translateY(-6px)}
+    50%{transform:rotate(8deg) translateY(0)}
+    75%{transform:rotate(-22deg) translateY(-4px)}
+    100%{transform:rotate(-8deg) translateY(0)}
+  }
+  @keyframes rightSwing{
+    0%{transform:rotate(8deg) translateY(0)}
+    25%{transform:rotate(34deg) translateY(-6px)}
+    50%{transform:rotate(-8deg) translateY(0)}
+    75%{transform:rotate(22deg) translateY(-4px)}
+    100%{transform:rotate(8deg) translateY(0)}
+  }
+
+  /* legs */
+  .legs{display:flex;gap:22px;justify-content:center;margin-top:18px;}
+  .leg{
+    width:28px;height:90px;background:linear-gradient(180deg,#7ea0c0,#5f8399);
+    border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.4);
+    transform-origin:top center;
+    animation: legKick 1.2s ease-in-out infinite;
+  }
+  .leg.left{animation-delay:.06s}
+  .leg.right{animation-delay:.18s}
+
+  @keyframes legKick{
+    0%{transform:rotate(0deg) translateY(0)}
+    25%{transform:rotate(-14deg) translateY(-6px)}
+    50%{transform:rotate(6deg) translateY(0)}
+    75%{transform:rotate(-8deg) translateY(-4px)}
+    100%{transform:rotate(0deg) translateY(0)}
+  }
+
+  /* decorative disco spot above */
+  .spot{
+    position:absolute;left:50%;top:8%;transform:translateX(-50%);width:100px;height:100px;border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(255,255,255,.06), transparent 40%);
+    filter:blur(6px);opacity:.9;mix-blend-mode:screen;
+    animation: discoSpin 6s linear infinite;
+    z-index:2;
+  }
+  @keyframes discoSpin{
+    from{transform:translateX(-50%) rotate(0deg)}
+    to{transform:translateX(-50%) rotate(360deg)}
+  }
+
+  subtle stage text
+  .credit{position:absolute;left:12px;bottom:8px;color:rgba(255,255,255,.28);font-size:12px;z-index:4}
+  small responsive tweak
+  @media(max-width:900px){
+    .stage{transform:scale(.86)}
+  }
+  @media(max-width:520px){
+    .stage{width:360px;height:460px} 
+  }

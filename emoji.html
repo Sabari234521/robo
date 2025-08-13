@@ -1,0 +1,60 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Disco Light Dancing Robot — HTML + CSS</title>
+<link rel="stylesheet" href="emoji.css">
+<style>
+  :root{
+    --bg:#17d8ee;
+    --floor:#17c0eb;
+    --robot:#b6d0ff;
+    --accent:#16f32c;
+    --metal:#9fb0c8;
+  }
+
+  /* Page */
+  html,body{height:100%;margin:0;background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:system-ui,Segoe UI,Roboto,Arial;}
+</style>
+</head>
+<body>
+  <div class="stage" role="img" aria-label="Disco dancing robot">
+    <div class="spot" aria-hidden="true"></div>
+
+    <div class="robot-wrap">
+      <div class="robot" aria-hidden="false">
+        <div class="head">
+          <div class="antenna" aria-hidden="true"></div>
+          <div class="eye" style="top:32px;position:absolute;">
+            <div class="dot"></div>
+            <div class="dot left"></div>
+          </div>
+        </div>
+
+        <div class="body" style="margin-top:6px;">
+          <div class="panel">
+            <div class="light" style="background:linear-gradient(180deg,#340aed,#ffb3d6)"></div>
+            <div class="light" style="background:linear-gradient(180deg,#0ae632,#b8ffec)"></div>
+            <div class="light" style="background:linear-gradient(180deg,#f0092c,#e9ddff)"></div>
+            <div class="light" style="background:linear-gradient(180deg,#eaa00b,#fff0c9)"></div>
+          </div>
+        </div>
+
+        <!-- arms -->
+        <div class="arm left" aria-hidden="true"></div>
+        <div class="arm right" aria-hidden="true"></div>
+
+        <!-- legs -->
+        <div class="legs" style="position:relative;top: 15px;">
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="floor"></div> -->
+  </div>
+</body>
+</html>
